@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
 import { about } from "@/content/about";
@@ -33,6 +34,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
             <a href={site.cv[lang]} target="_blank" rel="noopener">
               {about.cvCta[lang]}
             </a>
+            <Link href={`/${lang}/certifications`}>{about.certsCta[lang]}</Link>
             <a href={`mailto:${site.email}`}>{site.email}</a>
           </p>
         </div>
@@ -63,21 +65,6 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
                 <span className="row-when">{about.education.when[lang]}</span>
               </div>
             </li>
-          </ul>
-        </section>
-
-        <section className="about-section">
-          <h2>{about.certTitle[lang]}</h2>
-          <ul className="row-list">
-            {about.certs.map((c) => (
-              <li key={c.name}>
-                <div className="row-head">
-                  <span className="row-org">{c.name}</span>
-                  <span className="row-role">{c.by}</span>
-                  <span className="row-when">{c.year}</span>
-                </div>
-              </li>
-            ))}
           </ul>
         </section>
 

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
 import { ProjectsDock } from "@/components/ProjectsDock";
 import { Thumb } from "@/components/Thumb";
-import { ProjectVisual, ShotCard } from "@/components/visuals";
+import { ProjectVisual, ShotView } from "@/components/visuals";
 import { dict, isLocale, locales, site } from "@/content/i18n";
 import { getProject, projects } from "@/content/projects";
 
@@ -86,7 +86,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/work/[s
             </div>
             <div>
               <dt>{t.year_label}</dt>
-              <dd>{lang === "es" ? project.year.replace(" to ", " a ") : project.year}</dd>
+              <dd>{project.year[lang]}</dd>
             </div>
             <div>
               <dt>{t.stack_label}</dt>
@@ -130,13 +130,16 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/work/[s
             {phones.length > 0 && (
               <div className="phone-row">
                 {phones.map((s) => (
-                  <ShotCard key={s.src} shot={s} lang={lang} />
+                  <figure key={s.src} className="p-figure">
+                    <ShotView shot={s} lang={lang} size="gallery" />
+                    <figcaption>{s.alt[lang]}</figcaption>
+                  </figure>
                 ))}
               </div>
             )}
             {others.map((s) => (
               <figure key={s.src} className="p-figure">
-                <ShotCard shot={s} lang={lang} />
+                <ShotView shot={s} lang={lang} size="gallery" />
                 <figcaption>{s.alt[lang]}</figcaption>
               </figure>
             ))}

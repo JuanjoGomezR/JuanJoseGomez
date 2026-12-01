@@ -2,9 +2,15 @@ import Image from "next/image";
 import type { Locale } from "@/content/i18n";
 import type { Project, Shot } from "@/content/projects";
 
-type Size = "stage" | "hero" | "thumb";
+type Size = "stage" | "hero" | "gallery";
 
-export function Laptop({
+const sizesFor: Record<Size, string> = {
+  stage: "(max-width: 768px) 90vw, 760px",
+  hero: "(max-width: 768px) 94vw, 1100px",
+  gallery: "(max-width: 768px) 94vw, 1180px",
+};
+
+export function Browser({
   shot,
   lang,
   size = "stage",
@@ -16,20 +22,21 @@ export function Laptop({
   priority?: boolean;
 }) {
   return (
-    <div className="laptop" data-size={size}>
-      <div className="laptop-lid">
-        <div className="laptop-screen">
-          <Image
-            src={shot.src}
-            alt={shot.alt[lang]}
-            width={shot.width}
-            height={shot.height}
-            sizes={size === "hero" ? "(max-width: 768px) 92vw, 960px" : "(max-width: 768px) 86vw, 620px"}
-            priority={priority}
-          />
-        </div>
+    <div className="browser" data-tone={shot.tone ?? "dark"} data-size={size}>
+      <div className="browser-bar" aria-hidden>
+        <span />
+        <span />
+        <span />
       </div>
-      <div className="laptop-base" />
+      <Image
+        src={shot.src}
+        alt={shot.alt[lang]}
+        width={shot.width}
+        height={shot.height}
+        sizes={sizesFor[size]}
+        priority={priority}
+        quality={90}
+      />
     </div>
   );
 }
@@ -53,8 +60,9 @@ export function Phone({
           alt={shot.alt[lang]}
           width={shot.width}
           height={shot.height}
-          sizes="(max-width: 768px) 60vw, 300px"
+          sizes="(max-width: 768px) 64vw, 320px"
           priority={priority}
+          quality={90}
         />
       </div>
     </div>
@@ -63,19 +71,18 @@ export function Phone({
 
 export function Terminal({ size = "stage" }: { size?: Size }) {
   return (
-    <div className="terminal" data-size={size} aria-hidden={size === "thumb"}>
-      <div className="terminal-bar">
+    <div className="terminal" data-size={size}>
+      <div className="terminal-bar" aria-hidden>
         <span />
         <span />
         <span />
       </div>
-      {size !== "thumb" && (
-        <pre className="terminal-body">
-          <span className="t-dim">$ </span>
-          {'curl "localhost:3000/equipos?categoria=audio&disponible=true"\n\n'}
-          <span className="t-ok">HTTP/1.1 200 OK</span>
-          {"\n"}
-          {`[
+      <pre className="terminal-body">
+        <span className="t-dim">$ </span>
+        {'curl "localhost:3000/equipos?categoria=audio&disponible=true"\n\n'}
+        <span className="t-ok">HTTP/1.1 200 OK</span>
+        {"\n"}
+        {`[
   {
     "id": 4,
     "nombre": "Consola de sonido",
@@ -89,53 +96,31 @@ export function Terminal({ size = "stage" }: { size?: Size }) {
     "disponible": true
   }
 ]`}
-          {"\n\n"}
-          <span className="t-dim">$ </span>
-          {'curl -X DELETE localhost:3000/equipos/abc\n\n'}
-          <span className="t-warn">HTTP/1.1 400 Bad Request</span>
-          {'\n{ "error": "El id debe ser un número entero positivo" }'}
-        </pre>
-      )}
+        {"\n\n"}
+        <span className="t-dim">$ </span>
+        {"curl -X DELETE localhost:3000/equipos/abc\n\n"}
+        <span className="t-warn">HTTP/1.1 400 Bad Request</span>
+        {'\n{ "error": "El id debe ser un número entero positivo" }'}
+      </pre>
     </div>
   );
 }
 
-const rows = [
-  { req: "Experiencia acreditada", state: "ok", label: "Cumple" },
-  { req: "Capacidad financiera", state: "ok", label: "Cumple" },
-  { req: "Índice de liquidez", state: "no", label: "No cumple" },
-  { req: "RUP vigente", state: "wait", label: "Pendiente" },
-  { req: "Capacidad organizacional", state: "ok", label: "Cumple" },
-];
-
-export function DocumentStack({ size = "stage" }: { size?: Size }) {
-  return (
-    <div className="docs" data-size={size} aria-hidden={size === "thumb"}>
-      <div className="doc doc-back" />
-      <div className="doc doc-mid" />
-      <div className="doc doc-front">
-        {size === "thumb" ? (
-          <div className="doc-lines">
-            <i />
-            <i />
-            <i />
-          </div>
-        ) : (
-          <>
-            <p className="doc-kicker">Licitación pública LP-014-2026</p>
-            <p className="doc-title">Análisis de habilitación</p>
-            <ul className="doc-rows">
-              {rows.map((r) => (
-                <li key={r.req}>
-                  <span>{r.req}</span>
-                  <em data-state={r.state}>{r.label}</em>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-      </div>
-    </div>
+export function ShotView({
+  shot,
+  lang,
+  size = "stage",
+  priority,
+}: {
+  shot: Shot;
+  lang: Locale;
+  size?: Size;
+  priority?: boolean;
+}) {
+  return shot.device === "phone" ? (
+    <Phone shot={shot} lang={lang} size={size} priority={priority} />
+  ) : (
+    <Browser shot={shot} lang={lang} size={size} priority={priority} />
   );
 }
 
@@ -151,34 +136,6 @@ export function ProjectVisual({
   priority?: boolean;
 }) {
   const v = project.visual;
-  switch (v.kind) {
-    case "laptop":
-      return <Laptop shot={v.shot} lang={lang} size={size} priority={priority} />;
-    case "phone":
-      return <Phone shot={v.shot} lang={lang} size={size} priority={priority} />;
-    case "terminal":
-      return <Terminal size={size} />;
-    case "document":
-      return <DocumentStack size={size} />;
-  }
-}
-
-export function ShotCard({ shot, lang, sizes }: { shot: Shot; lang: Locale; sizes?: string }) {
-  if (shot.device === "phone") {
-    return <Phone shot={shot} lang={lang} size="hero" />;
-  }
-  if (shot.device === "laptop") {
-    return <Laptop shot={shot} lang={lang} size="hero" />;
-  }
-  return (
-    <div className="shot" style={{ maxWidth: Math.min(Math.round(shot.width * 1.6), 1100) }}>
-      <Image
-        src={shot.src}
-        alt={shot.alt[lang]}
-        width={shot.width}
-        height={shot.height}
-        sizes={sizes ?? "(max-width: 768px) 92vw, 1100px"}
-      />
-    </div>
-  );
+  if (v.kind === "terminal") return <Terminal size={size} />;
+  return <ShotView shot={v.shot} lang={lang} size={size} priority={priority} />;
 }

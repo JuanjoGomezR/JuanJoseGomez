@@ -37,13 +37,20 @@ export function Header({
         >
           {t.contact}
         </button>
+        <Link href={`/${lang}/certifications`} className="nav-link">
+          {t.certifications}
+        </Link>
         <ContactPanel open={contactOpen} onClose={() => setContactOpen(false)} t={t} lang={lang} />
       </nav>
 
-      <Link href={`/${lang}`} className="header-name" aria-label={`${site.name}, home`}>
-        <span>{site.name}</span>
-        <span>{t.role}</span>
-      </Link>
+      {mode === "project" ? (
+        <span className="header-name" aria-hidden />
+      ) : (
+        <Link href={`/${lang}`} className="header-name" aria-label={`${site.name}, home`}>
+          <span>{site.name}</span>
+          <span>{t.role}</span>
+        </Link>
+      )}
 
       <div className="header-right">
         {projectsSlot ?? (

@@ -5,19 +5,21 @@ export type Shot = {
   width: number;
   height: number;
   alt: Text;
-  device?: "laptop" | "phone" | "plain";
+  device: "browser" | "phone";
+  tone?: "dark" | "light";
 };
 
-export type Visual =
-  | { kind: "laptop"; shot: Shot }
-  | { kind: "phone"; shot: Shot }
-  | { kind: "terminal" }
-  | { kind: "document" };
+export type Visual = { kind: "shot"; shot: Shot } | { kind: "terminal" };
+
+export type Mark =
+  | { kind: "logo"; src: string; width: number; height: number; bg: string }
+  | { kind: "monogram"; text: string; bg: string; color: string }
+  | { kind: "terminal" };
 
 export type Project = {
   slug: string;
   name: string;
-  year: string;
+  year: Text;
   category: Text;
   tagline: Text;
   role: Text;
@@ -28,136 +30,162 @@ export type Project = {
   links: { label: Text; href: string }[];
   decisions: { title: Text; body: Text }[];
   visual: Visual;
+  mark: Mark;
   fan: Shot[];
   gallery: Shot[];
 };
 
-const magikPortal: Shot = {
-  src: "/media/magik/portal.webp",
-  width: 1470,
-  height: 779,
-  alt: {
-    en: "MAGIK public portal with the company logo",
-    es: "Portal público de MAGIK con el logo de la empresa",
-  },
-  device: "laptop",
+const shot = (
+  src: string,
+  width: number,
+  height: number,
+  en: string,
+  es: string,
+  device: Shot["device"] = "browser",
+  tone: Shot["tone"] = "dark",
+): Shot => ({ src, width, height, alt: { en, es }, device, tone });
+
+const connex = {
+  dashboard: shot(
+    "/media/connexfl/dashboard.webp",
+    2400,
+    1182,
+    "Dashboard with companies, tenders and analyses",
+    "Dashboard con empresas, pliegos y análisis",
+  ),
+  empresas: shot(
+    "/media/connexfl/empresas.webp",
+    2400,
+    660,
+    "Client companies registered for analysis",
+    "Empresas cliente registradas para análisis",
+    "browser",
+    "light",
+  ),
+  analisis: shot(
+    "/media/connexfl/analisis.webp",
+    2400,
+    740,
+    "Company profile with documents, strengths and weaknesses found by the AI",
+    "Perfil de empresa con documentos, fortalezas y debilidades encontradas por la IA",
+    "browser",
+    "light",
+  ),
+  n8n: shot(
+    "/media/connexfl/n8n.webp",
+    2400,
+    1264,
+    "n8n workflow node choosing the Claude model for each step",
+    "Nodo de n8n eligiendo el modelo de Claude para cada paso",
+  ),
 };
 
-const magikEvents: Shot = {
-  src: "/media/magik/events.webp",
-  width: 480,
-  height: 261,
-  alt: {
-    en: "Events list inside the internal system",
-    es: "Lista de eventos dentro del sistema interno",
-  },
-  device: "plain",
+const magik = {
+  events: shot(
+    "/media/magik/events-list.webp",
+    2400,
+    1169,
+    "Events list with filters by client, year, type and place",
+    "Lista de eventos con filtros por cliente, año, tipo y lugar",
+  ),
+  event: shot(
+    "/media/magik/event.webp",
+    2400,
+    1169,
+    "Event detail with its quotes, service orders and files",
+    "Detalle de un evento con sus cotizaciones, órdenes de servicio y archivos",
+  ),
+  catalog: shot(
+    "/media/magik/catalog-audio.webp",
+    2400,
+    1169,
+    "Equipment catalog with default prices by category",
+    "Catálogo de equipos con precios por defecto por categoría",
+  ),
+  portal: shot(
+    "/media/magik/portal-hero.webp",
+    2400,
+    1169,
+    "Public portal of the company",
+    "Portal público de la empresa",
+  ),
 };
 
-const magikCatalog: Shot = {
-  src: "/media/magik/catalog.webp",
-  width: 480,
-  height: 260,
-  alt: {
-    en: "Equipment catalog with prices by category",
-    es: "Catálogo de equipos con precios por categoría",
-  },
-  device: "plain",
+const coode = {
+  landing: shot(
+    "/media/coodetrans/landing-m.webp",
+    780,
+    1396,
+    "Aula Coodetrans on a phone",
+    "Aula Coodetrans en el celular",
+    "phone",
+    "light",
+  ),
+  login: shot(
+    "/media/coodetrans/login-m.webp",
+    780,
+    1396,
+    "Sign in with ID number and a 4 digit PIN",
+    "Ingreso con cédula y un PIN de 4 dígitos",
+    "phone",
+    "light",
+  ),
+  home: shot(
+    "/media/coodetrans/home.webp",
+    247,
+    480,
+    "Driver home with overall progress and modules",
+    "Inicio del conductor con progreso general y módulos",
+    "phone",
+    "light",
+  ),
+  desktop: shot(
+    "/media/coodetrans/landing.webp",
+    1470,
+    779,
+    "The same platform on a desktop screen",
+    "La misma plataforma en una pantalla de escritorio",
+    "browser",
+    "light",
+  ),
 };
 
-const coodeHome: Shot = {
-  src: "/media/coodetrans/home.webp",
-  width: 247,
-  height: 480,
-  alt: {
-    en: "Driver home screen with overall progress and modules",
-    es: "Inicio del conductor con progreso general y módulos",
-  },
-  device: "phone",
-};
-
-const coodeCourses: Shot = {
-  src: "/media/coodetrans/courses.webp",
-  width: 247,
-  height: 480,
-  alt: {
-    en: "Course list with completed units",
-    es: "Lista de cursos con unidades completadas",
-  },
-  device: "phone",
-};
-
-const coodeLogin: Shot = {
-  src: "/media/coodetrans/login.webp",
-  width: 270,
-  height: 480,
-  alt: {
-    en: "Sign in screen of Aula Coodetrans on mobile",
-    es: "Pantalla de ingreso de Aula Coodetrans en el celular",
-  },
-  device: "phone",
-};
-
-const coodeLanding: Shot = {
-  src: "/media/coodetrans/landing.webp",
-  width: 1470,
-  height: 779,
-  alt: {
-    en: "Aula Coodetrans landing page on desktop",
-    es: "Página de entrada de Aula Coodetrans en escritorio",
-  },
-  device: "laptop",
-};
-
-const flDashboardWide: Shot = {
-  src: "/media/fullegacy/dashboard-wide.webp",
-  width: 1600,
-  height: 1000,
-  alt: {
-    en: "Dashboard with units by product for the month",
-    es: "Dashboard con unidades por producto del mes",
-  },
-  device: "laptop",
-};
-
-const flReport: Shot = {
-  src: "/media/fullegacy/report.webp",
-  width: 1600,
-  height: 1270,
-  alt: {
-    en: "Ordered dispatch report grouped by product",
-    es: "Reporte de despacho ordenado y agrupado por producto",
-  },
-  device: "plain",
-};
-
-const flHistory: Shot = {
-  src: "/media/fullegacy/history.webp",
-  width: 1600,
-  height: 1270,
-  alt: {
-    en: "Monthly history with the Excel download",
-    es: "Historial mensual con la descarga en Excel",
-  },
-  device: "plain",
-};
-
-const flUpload: Shot = {
-  src: "/media/fullegacy/upload.webp",
-  width: 1600,
-  height: 1270,
-  alt: {
-    en: "Upload screen for the Dropi export with previous uploads",
-    es: "Pantalla para subir el archivo de Dropi con las cargas anteriores",
-  },
-  device: "plain",
+const fl = {
+  dashboard: shot(
+    "/media/fullegacy/dashboard-wide.webp",
+    1600,
+    1000,
+    "Dashboard with units by product for the month",
+    "Dashboard con unidades por producto del mes",
+  ),
+  upload: shot(
+    "/media/fullegacy/upload.webp",
+    1600,
+    1270,
+    "Upload screen for the Dropi export with previous uploads",
+    "Pantalla para subir el archivo de Dropi con las cargas anteriores",
+  ),
+  report: shot(
+    "/media/fullegacy/report.webp",
+    1600,
+    1270,
+    "Ordered dispatch report grouped by product",
+    "Reporte de despacho ordenado y agrupado por producto",
+  ),
+  history: shot(
+    "/media/fullegacy/history.webp",
+    1600,
+    1270,
+    "Monthly history with the Excel download",
+    "Historial mensual con la descarga en Excel",
+  ),
 };
 
 export const projects: Project[] = [
   {
     slug: "connexfl",
     name: "ConnexFL",
-    year: "2026",
+    year: { en: "2026", es: "2026" },
     category: { en: "AI platform", es: "Plataforma de IA" },
     tagline: {
       en: "Eligibility analysis for Colombian public tenders, with an AI reasoning engine and a person in the loop.",
@@ -172,8 +200,8 @@ export const projects: Project[] = [
       es: "Los abogados que preparan propuestas para el SECOP II leen cientos de páginas a mano para revisar si una empresa cumple cada requisito de una licitación. Basta con pasar uno por alto para que la propuesta quede por fuera. La idea salió de ver a una abogada cercana hacer exactamente eso.",
     },
     built: {
-      en: "A platform where the lawyer uploads the tender and its annexes. It extracts the requirements, compares them with each client company and returns a verdict per requirement with the reason behind it. The pipeline has four phases, from the draft tender to the annexes, and the score builds up across them.",
-      es: "Una plataforma donde el abogado sube el pliego y sus anexos. Extrae los requisitos, los compara con cada empresa cliente y entrega un veredicto por requisito con su razón. El flujo tiene cuatro fases, desde el prepliego hasta los anexos, y el puntaje se va acumulando entre ellas.",
+      en: "A platform where the lawyer registers client companies with their documents and uploads the tender with its annexes. It extracts the requirements, compares them with each company and returns a verdict per requirement with the reason behind it, plus strengths and weaknesses. The pipeline has four phases, from the draft tender to the annexes, and the score builds up across them.",
+      es: "Una plataforma donde el abogado registra las empresas cliente con sus documentos y sube el pliego con sus anexos. Extrae los requisitos, los compara con cada empresa y entrega un veredicto por requisito con su razón, además de fortalezas y debilidades. El flujo tiene cuatro fases, desde el prepliego hasta los anexos, y el puntaje se va acumulando entre ellas.",
     },
     result: {
       en: "The cost of one analysis went from about USD 1.65 to about USD 0.10. The first two phases run end to end.",
@@ -219,14 +247,15 @@ export const projects: Project[] = [
         },
       },
     ],
-    visual: { kind: "document" },
-    fan: [],
-    gallery: [],
+    visual: { kind: "shot", shot: connex.dashboard },
+    mark: { kind: "monogram", text: "CX", bg: "#e55a3c", color: "#ffffff" },
+    fan: [connex.analisis, connex.empresas],
+    gallery: [connex.empresas, connex.analisis, connex.n8n],
   },
   {
     slug: "magik",
     name: "MAGIK",
-    year: "2025 to 2026",
+    year: { en: "2026", es: "2026" },
     category: { en: "Internal platform", es: "Plataforma interna" },
     tagline: {
       en: "Document management for an audiovisual production company, from the first quote to the event file.",
@@ -241,8 +270,8 @@ export const projects: Project[] = [
       es: "MAGIK alquila sonido, iluminación, video y pantallas LED para eventos. Sus cotizaciones, órdenes de servicio y archivos de eventos estaban regados entre Drive, SharePoint y carpetas personales, y nadie sabía qué versión le había llegado a qué cliente.",
     },
     built: {
-      en: "A system that brings quotes, service orders, the equipment catalog and event files into one place, following ISO 15489 so every record can be traced. PDF and Excel documents are generated on the server.",
-      es: "Un sistema que reúne cotizaciones, órdenes de servicio, el catálogo de equipos y los archivos de cada evento en un solo lugar, siguiendo la ISO 15489 para que cada registro sea trazable. Los PDF y los Excel se generan en el servidor.",
+      en: "A system that brings events, quotes, service orders, the equipment catalog, providers and clients into one place, following ISO 15489 so every record can be traced. PDF and Excel documents are generated on the server.",
+      es: "Un sistema que reúne eventos, cotizaciones, órdenes de servicio, el catálogo de equipos, proveedores y clientes en un solo lugar, siguiendo la ISO 15489 para que cada registro sea trazable. Los PDF y los Excel se generan en el servidor.",
     },
     result: {
       en: "Running in production with 344 automated tests and a deploy on every push.",
@@ -282,14 +311,15 @@ export const projects: Project[] = [
         },
       },
     ],
-    visual: { kind: "laptop", shot: magikPortal },
-    fan: [magikEvents, magikCatalog],
-    gallery: [magikEvents, magikCatalog],
+    visual: { kind: "shot", shot: magik.events },
+    mark: { kind: "logo", src: "/media/logos/magik.png", width: 180, height: 85, bg: "#161618" },
+    fan: [magik.event, magik.catalog],
+    gallery: [magik.event, magik.catalog, magik.portal],
   },
   {
     slug: "coodetrans",
     name: "Aula Coodetrans",
-    year: "2026",
+    year: { en: "2026", es: "2026" },
     category: { en: "E-learning, freelance", es: "E-learning, freelance" },
     tagline: {
       en: "Training for 160 bus drivers, built for the phone they already carry.",
@@ -341,14 +371,15 @@ export const projects: Project[] = [
         },
       },
     ],
-    visual: { kind: "phone", shot: coodeHome },
-    fan: [coodeCourses, coodeLogin],
-    gallery: [coodeLogin, coodeHome, coodeCourses, coodeLanding],
+    visual: { kind: "shot", shot: coode.landing },
+    mark: { kind: "logo", src: "/media/logos/coodetrans.png", width: 240, height: 190, bg: "#eef3fc" },
+    fan: [coode.login, coode.home],
+    gallery: [coode.landing, coode.login, coode.desktop],
   },
   {
     slug: "fullegacy",
     name: "FULLEGACY",
-    year: "2026",
+    year: { en: "2026", es: "2026" },
     category: { en: "Internal tool, freelance", es: "Herramienta interna, freelance" },
     tagline: {
       en: "Turns raw Dropi exports into the reports a fulfillment team works with every day.",
@@ -359,18 +390,27 @@ export const projects: Project[] = [
       es: "Desarrollador freelance, de punta a punta.",
     },
     problem: {
-      en: "A fulfillment business exported its orders from Dropi to Excel and then sorted, grouped and counted them by hand every day before dispatch.",
-      es: "Un negocio de fulfillment exportaba sus pedidos de Dropi a Excel y después los ordenaba, agrupaba y contaba a mano todos los días antes de despachar.",
+      en: "A logistics and warehousing business exported its orders from Dropi to Excel and then sorted, grouped and counted them by hand every day before dispatch.",
+      es: "Un negocio de logística y bodegaje exportaba sus pedidos de Dropi a Excel y después los ordenaba, agrupaba y contaba a mano todos los días antes de despachar.",
     },
     built: {
-      en: "A web app where the team uploads the Dropi export. It registers new orders, skips the ones it already has, and builds a dispatch report grouped by product. It also produces a monthly history workbook with one sheet per product and a dashboard of orders and units.",
-      es: "Una app web donde el equipo sube el archivo de Dropi. Registra los pedidos nuevos, omite los que ya tiene y arma un reporte de despacho agrupado por producto. También genera un Excel de historial mensual con una hoja por producto y un dashboard de pedidos y unidades.",
+      en: "A web app where the team uploads the Dropi export. A parser reads the file, the database registers new orders and skips the ones it already has, and the server builds a branded dispatch report grouped by product. It also produces a monthly history workbook with one sheet per product and a dashboard of orders and units. Access is limited to an allowlist of Google accounts.",
+      es: "Una app web donde el equipo sube el archivo de Dropi. Un parser lee el archivo, la base de datos registra los pedidos nuevos y omite los que ya tiene, y el servidor arma un reporte de despacho con la marca del cliente, agrupado por producto. También genera un Excel de historial mensual con una hoja por producto y un dashboard de pedidos y unidades. Solo entran las cuentas de Google autorizadas.",
     },
     result: {
       en: "The daily report went from manual work in Excel to one upload and one download.",
       es: "El reporte diario pasó de ser trabajo manual en Excel a una carga y una descarga.",
     },
-    stack: ["Next.js", "TypeScript", "Excel export", "Vercel"],
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Supabase",
+      "PostgreSQL",
+      "ExcelJS",
+      "PGlite",
+      "Vercel Cron",
+    ],
     links: [
       {
         label: { en: "Code on GitHub", es: "Código en GitHub" },
@@ -379,35 +419,36 @@ export const projects: Project[] = [
     ],
     decisions: [
       {
-        title: { en: "Uploading twice is safe", es: "Subir dos veces no rompe nada" },
+        title: { en: "The database does the heavy lifting", es: "La base de datos hace el trabajo pesado" },
         body: {
-          en: "Orders that already exist are skipped, and every upload reports how many rows were new, skipped or had errors.",
-          es: "Los pedidos que ya existen se omiten, y cada carga muestra cuántas filas eran nuevas, cuántas se omitieron y cuáles tenían error.",
+          en: "Ingestion, daily totals and the monthly history run as SQL functions in Postgres, behind Row Level Security and explicit grants. Uploading the same file twice never double counts.",
+          es: "La ingesta, los totales diarios y el historial mensual corren como funciones SQL en Postgres, detrás de Row Level Security y permisos explícitos. Subir el mismo archivo dos veces nunca cuenta doble.",
         },
       },
       {
-        title: { en: "Count what actually shipped", es: "Contar solo lo que salió" },
+        title: { en: "Tested against real Postgres", es: "Probado contra Postgres de verdad" },
         body: {
-          en: "Only orders with a generated shipping label count toward the numbers, so the dashboard matches what left the warehouse.",
-          es: "Solo cuentan los pedidos con guía generada, así el dashboard coincide con lo que realmente salió de la bodega.",
+          en: "The SQL logic and the reports are tested with PGlite, a Postgres that runs in memory, so the tests exercise the same functions production uses.",
+          es: "La lógica SQL y los reportes se prueban con PGlite, un Postgres que corre en memoria, así las pruebas ejercitan las mismas funciones que usa producción.",
         },
       },
       {
-        title: { en: "Excel as the output, not the database", es: "Excel como salida, no como base de datos" },
+        title: { en: "Small things that keep it alive", es: "Detalles que lo mantienen vivo" },
         body: {
-          en: "Orders are stored once and the formatted workbooks are generated on demand, so the team keeps the format they know without editing files by hand.",
-          es: "Los pedidos se guardan una sola vez y los Excel con formato se generan cuando se piden, así el equipo conserva el formato que conoce sin editar archivos a mano.",
+          en: "A daily Vercel Cron keeps the free Supabase project from pausing, and Healthchecks.io sends an alert if that job ever stops running.",
+          es: "Un Vercel Cron diario evita que el proyecto gratuito de Supabase se pause, y Healthchecks.io avisa si esa tarea deja de correr.",
         },
       },
     ],
-    visual: { kind: "laptop", shot: flDashboardWide },
-    fan: [flReport, flHistory],
-    gallery: [flUpload, flReport, flHistory],
+    visual: { kind: "shot", shot: fl.dashboard },
+    mark: { kind: "logo", src: "/media/logos/fullegacy.png", width: 380, height: 190, bg: "#fcf3de" },
+    fan: [fl.report, fl.history],
+    gallery: [fl.upload, fl.report, fl.history],
   },
   {
     slug: "inventory-api",
     name: "Inventory API",
-    year: "2026",
+    year: { en: "2026", es: "2026" },
     category: { en: "Personal project", es: "Proyecto personal" },
     tagline: {
       en: "A REST API written line by line, to know exactly what every part of a backend does.",
@@ -460,6 +501,7 @@ export const projects: Project[] = [
       },
     ],
     visual: { kind: "terminal" },
+    mark: { kind: "terminal" },
     fan: [],
     gallery: [],
   },

@@ -1,21 +1,25 @@
 import Image from "next/image";
 import type { Project } from "@/content/projects";
-import { DocumentStack, Terminal } from "./visuals";
 
 export function Thumb({ project }: { project: Project }) {
-  const v = project.visual;
-  if (v.kind === "laptop" || v.kind === "phone") {
+  const m = project.mark;
+  if (m.kind === "logo") {
     return (
-      <Image
-        src={v.shot.src}
-        alt=""
-        width={v.shot.width}
-        height={v.shot.height}
-        sizes="96px"
-        className={v.kind === "phone" ? "thumb-phone" : "thumb-wide"}
-      />
+      <span className="mark" style={{ background: m.bg }}>
+        <Image src={m.src} alt="" width={m.width} height={m.height} sizes="120px" />
+      </span>
     );
   }
-  if (v.kind === "terminal") return <Terminal size="thumb" />;
-  return <DocumentStack size="thumb" />;
+  if (m.kind === "monogram") {
+    return (
+      <span className="mark mark-mono" style={{ background: "#fff" }}>
+        <span style={{ background: m.bg, color: m.color }}>{m.text}</span>
+      </span>
+    );
+  }
+  return (
+    <span className="mark mark-term">
+      <span>&gt;_</span>
+    </span>
+  );
 }

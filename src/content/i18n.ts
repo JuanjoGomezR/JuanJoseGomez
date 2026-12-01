@@ -46,6 +46,15 @@ export const dict = {
     viewProject: "View project",
     skip: "Skip to content",
     language: "Language",
+    certifications: "Certificates",
+    introTitle: "I build backend systems and AI integrations that hold up in production.",
+    introBody:
+      "Multimedia Engineer from Palmira, Colombia. I design APIs, data models and automations for real clients, and I care about the security and the details that keep them running. Open to junior roles in backend, Node.js and applied AI.",
+    scrollCue: "Selected work",
+    verify: "Verify",
+    certsTitle: "Certificates",
+    certsIntro: "Courses and exams I have completed. Each one links to its official verification page.",
+    issued: "Issued",
   },
   es: {
     role: "Desarrollador Backend e IA",
@@ -73,6 +82,15 @@ export const dict = {
     viewProject: "Ver proyecto",
     skip: "Ir al contenido",
     language: "Idioma",
+    certifications: "Certificados",
+    introTitle: "Construyo sistemas backend e integraciones con IA que aguantan en producción.",
+    introBody:
+      "Ingeniero Multimedia de Palmira, Colombia. Diseño APIs, modelos de datos y automatizaciones para clientes reales, y me importan la seguridad y los detalles que los mantienen funcionando. Abierto a cargos junior en backend, Node.js e IA aplicada.",
+    scrollCue: "Proyectos",
+    verify: "Verificar",
+    certsTitle: "Certificados",
+    certsIntro: "Cursos y exámenes que he completado. Cada uno enlaza a su página oficial de verificación.",
+    issued: "Expedido",
   },
 } satisfies Record<Locale, Record<string, string>>;
 

@@ -25,7 +25,7 @@ export const about = {
     {
       org: "MAGIK Producciones",
       role: { en: "Web developer intern", es: "Practicante de desarrollo web" },
-      when: { en: "2025 to 2026", es: "2025 a 2026" },
+      when: { en: "Feb to Sep 2026", es: "feb. a sept. 2026" },
       text: {
         en: "Document management system in production for an audiovisual company. Fixed an authorization flaw that affected 30 API routes. 344 automated tests.",
         es: "Sistema de gestión documental en producción para una empresa audiovisual. Corregí una falla de autorización que afectaba 30 rutas de la API. 344 pruebas automáticas.",
@@ -34,7 +34,7 @@ export const about = {
     {
       org: "COODETRANS Palmira",
       role: { en: "Freelance web developer", es: "Desarrollador web freelance" },
-      when: { en: "2026", es: "2026" },
+      when: { en: "Aug to Sep 2026", es: "ago. a sept. 2026" },
       text: {
         en: "E-learning platform for about 160 bus drivers, with panels by role, Row Level Security and PDF certificates.",
         es: "Plataforma de e-learning para unos 160 conductores, con paneles por rol, Row Level Security y certificados en PDF.",
@@ -81,8 +81,9 @@ export const about = {
   ] as { group: Text; items: string }[],
   languagesTitle: { en: "Languages", es: "Idiomas" } as Text,
   languages: {
-    en: "Spanish, native. English, C2.",
-    es: "Español, nativo. Inglés, C2.",
+    en: "Spanish, native. English, advanced (C1).",
+    es: "Español, nativo. Inglés, avanzado (C1).",
   } as Text,
   cvCta: { en: "Download CV", es: "Descargar CV" } as Text,
+  certsCta: { en: "See certificates", es: "Ver certificados" } as Text,
 };
