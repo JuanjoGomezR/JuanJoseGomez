@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
+import { ProjectsDock } from "@/components/ProjectsDock";
+import { Thumb } from "@/components/Thumb";
 import { ProjectStage } from "@/components/ProjectStage";
 import { ProjectVisual } from "@/components/visuals";
 import { dict, isLocale, site } from "@/content/i18n";
@@ -12,7 +14,26 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
   return (
     <>
-      <Header lang={lang} t={t} mode="home" />
+      <Header
+        lang={lang}
+        t={t}
+        mode="home"
+        projectsSlot={
+          <ProjectsDock
+            items={projects.map((p) => ({
+              slug: p.slug,
+              name: p.name,
+              category: p.category[lang],
+              href: `/${lang}/work/${p.slug}`,
+              thumb: <Thumb project={p} />,
+            }))}
+            label={t.projects}
+            homeHref={`/${lang}`}
+            closeLabel={t.close}
+            openAtTop={false}
+          />
+        }
+      />
       <main id="main" className="home">
         <section className="intro">
           <h1 className="intro-title">{t.introTitle}</h1>
@@ -38,8 +59,15 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             </li>
           </ul>
           <a href="#work" className="scroll-cue">
-            <span>{t.scrollCue}</span>
-            <span className="scroll-line" aria-hidden />
+            <span className="scroll-circle" aria-hidden>
+              <svg viewBox="0 0 16 16" width="16" height="16">
+                <path d="M8 2v11M3.5 8.5L8 13l4.5-4.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
+              </svg>
+            </span>
+            <span className="scroll-text">
+              <span>{t.scrollCue}</span>
+              <span>{t.scrollHint}</span>
+            </span>
           </a>
         </section>
 

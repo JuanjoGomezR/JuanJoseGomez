@@ -30,12 +30,14 @@ export function ProjectsDock({
   label,
   homeHref,
   closeLabel,
+  openAtTop = true,
 }: {
   items: DockItem[];
-  current: string;
+  current?: string;
   label: string;
   homeHref: string;
   closeLabel: string;
+  openAtTop?: boolean;
 }) {
   const [atTop, setAtTop] = useState(true);
   const [forced, setForced] = useState(false);
@@ -48,11 +50,23 @@ export function ProjectsDock({
       if (forced && Math.abs(y - forcedAt.current) > 160) setForced(false);
     };
     onScroll();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setForced(false);
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("keydown", onKey);
+    };
   }, [forced]);
 
-  const open = atTop || forced;
+  const open = (openAtTop && atTop) || forced;
+  const closeIcon = (
+    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden>
+      <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="1.4" />
+    </svg>
+  );
 
   return (
     <LayoutGroup id="projects-nav">
@@ -67,11 +81,20 @@ export function ProjectsDock({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, transition: { duration: 0.15 } }}
           >
-            <Link href={homeHref} className="dock-close" aria-label={closeLabel}>
-              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden>
-                <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="1.4" />
-              </svg>
-            </Link>
+            {openAtTop ? (
+              <Link href={homeHref} className="dock-close" aria-label={closeLabel}>
+                {closeIcon}
+              </Link>
+            ) : (
+              <button
+                type="button"
+                className="dock-close"
+                aria-label={closeLabel}
+                onClick={() => setForced(false)}
+              >
+                {closeIcon}
+              </button>
+            )}
             <Dock items={items} current={current} label={label} />
           </motion.div>
         ) : (
@@ -98,9 +121,18 @@ export function ProjectsDock({
   );
 }
 
-function Dock({ items, current, label }: { items: DockItem[]; current: string; label: string }) {
+function Dock({ items, current, label }: { items: DockItem[]; current?: string; label: string }) {
   const mouseX = useMotionValue(Infinity);
   const [hovered, setHovered] = useState<string | null>(null);
+  const [small, setSmall] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 640px)");
+    const update = () => setSmall(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   return (
     <nav
@@ -117,6 +149,7 @@ function Dock({ items, current, label }: { items: DockItem[]; current: string; l
           key={item.slug}
           item={item}
           mouseX={mouseX}
+          base={small ? 44 : 56}
           active={item.slug === current}
           showLabel={hovered === item.slug}
           onHover={() => setHovered(item.slug)}
@@ -129,12 +162,14 @@ function Dock({ items, current, label }: { items: DockItem[]; current: string; l
 function DockIcon({
   item,
   mouseX,
+  base,
   active,
   showLabel,
   onHover,
 }: {
   item: DockItem;
   mouseX: MotionValue<number>;
+  base: number;
   active: boolean;
   showLabel: boolean;
   onHover: () => void;
@@ -146,7 +181,7 @@ function DockIcon({
     if (!r || !Number.isFinite(x)) return 999;
     return x - (r.left + r.width / 2);
   });
-  const raw = useTransform(distance, [-160, 0, 160], [56, 84, 56], { clamp: true });
+  const raw = useTransform(distance, [-160, 0, 160], [base, base * 1.5, base], { clamp: true });
   const width = useSpring(raw, { stiffness: 320, damping: 26, mass: 0.3 });
 
   return (

@@ -50,7 +50,8 @@ export const dict = {
     introTitle: "I build backend systems and AI integrations that hold up in production.",
     introBody:
       "Multimedia Engineer from Palmira, Colombia. I design APIs, data models and automations for real clients, and I care about the security and the details that keep them running. Open to junior roles in backend, Node.js and applied AI.",
-    scrollCue: "Selected work",
+    scrollCue: "See the projects",
+    scrollHint: "Or keep scrolling, there are five",
     verify: "Verify",
     certsTitle: "Certificates",
     certsIntro: "Courses and exams I have completed. Each one links to its official verification page.",
@@ -83,10 +84,11 @@ export const dict = {
     skip: "Ir al contenido",
     language: "Idioma",
     certifications: "Certificados",
-    introTitle: "Construyo sistemas backend e integraciones con IA que aguantan en producción.",
+    introTitle: "Construyo sistemas backend e integraciones con IA listas para producción.",
     introBody:
       "Ingeniero Multimedia de Palmira, Colombia. Diseño APIs, modelos de datos y automatizaciones para clientes reales, y me importan la seguridad y los detalles que los mantienen funcionando. Abierto a cargos junior en backend, Node.js e IA aplicada.",
-    scrollCue: "Proyectos",
+    scrollCue: "Ver los proyectos",
+    scrollHint: "O sigue bajando, son cinco",
     verify: "Verificar",
     certsTitle: "Certificados",
     certsIntro: "Cursos y exámenes que he completado. Cada uno enlaza a su página oficial de verificación.",

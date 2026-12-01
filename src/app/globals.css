@@ -290,35 +290,55 @@ img {
 .scroll-cue {
   position: absolute;
   left: var(--pad);
-  bottom: 76px;
+  bottom: 84px;
   display: inline-flex;
   align-items: center;
-  gap: 14px;
-  color: var(--muted);
+  gap: 16px;
 }
-.scroll-cue:hover {
-  color: var(--ink);
+.scroll-circle {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid rgba(21, 21, 21, 0.16);
+  background: var(--paper);
+  transition:
+    background-color 0.25s var(--ease),
+    color 0.25s var(--ease),
+    border-color 0.25s var(--ease);
 }
-.scroll-line {
-  position: relative;
-  width: 1px;
-  height: 46px;
-  overflow: hidden;
-  background: rgba(21, 21, 21, 0.12);
+.scroll-circle svg {
+  animation: nudge 1.8s var(--ease) infinite;
 }
-.scroll-line::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: -40%;
-  width: 1px;
-  height: 40%;
+.scroll-cue:hover .scroll-circle {
   background: var(--ink);
-  animation: scroll-drop 1.8s var(--ease) infinite;
+  border-color: var(--ink);
+  color: #fff;
 }
-@keyframes scroll-drop {
-  to {
-    top: 100%;
+.scroll-text {
+  display: grid;
+  gap: 2px;
+}
+.scroll-text span:last-child {
+  color: var(--muted);
+  font-size: 14px;
+}
+@keyframes nudge {
+  0%,
+  100% {
+    transform: translateY(-2px);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
@@ -1091,7 +1111,7 @@ img {
     padding-top: 150px;
   }
   .scroll-cue {
-    bottom: 64px;
+    bottom: 70px;
   }
   .home-footer {
     font-size: 13px;
@@ -1105,10 +1125,10 @@ img {
     top: 88px;
   }
   .dock {
-    min-height: 66px;
+    min-height: 60px;
     max-width: calc(100vw - 80px);
-    padding: 8px 12px;
-    gap: 10px;
+    padding: 8px 10px;
+    gap: 8px;
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -1116,7 +1136,7 @@ img {
     display: none;
   }
   .dock-icon {
-    width: 46px;
+    width: 44px;
   }
   .row-head {
     grid-template-columns: 1fr auto;
