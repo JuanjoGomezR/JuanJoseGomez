@@ -16,6 +16,10 @@ export const about = {
       es: "Trabajo con herramientas como la API de Claude y Claude Code para avanzar más rápido y para llevar funciones de IA a los productos, y reviso y pruebo lo que sale a producción. En paralelo sigo escribiendo código a mano para afianzar mis bases.",
     },
     {
+      en: "I'm also working toward the Google Data Analytics Professional Certificate. It builds on what I already use every day: SQL with PostgreSQL and MySQL, and Python to automate documents and data.",
+      es: "También estoy haciendo el Google Data Analytics Professional Certificate. Se apoya en lo que ya uso a diario: SQL con PostgreSQL y MySQL, y Python para automatizar documentos y datos.",
+    },
+    {
       en: "I'm looking for junior roles in backend, Node.js or applied AI. Remote, hybrid, or on site in Cali.",
       es: "Busco cargos junior en backend, Node.js o IA aplicada. Remoto, híbrido o presencial en Cali.",
     },
@@ -67,6 +71,7 @@ export const about = {
   },
   certTitle: { en: "Certifications", es: "Certificaciones" } as Text,
   certs: [
+    { name: "Foundations: Data, Data, Everywhere (Google Data Analytics, in progress)", by: "Google", year: "2026" },
     { name: "Salesforce Foundations and Developer Fundamentals", by: "Packt", year: "2026" },
     { name: "Programming for Everybody (Getting Started with Python)", by: "University of Michigan", year: "2026" },
     { name: "Foundations of Coding: Back-End", by: "Microsoft", year: "2025" },
@@ -75,7 +80,7 @@ export const about = {
   skillsTitle: { en: "Tools I use", es: "Herramientas que uso" } as Text,
   skills: [
     { group: { en: "Backend", es: "Backend" }, items: "Node.js, Express, Hono, REST APIs, JWT, Zod, TypeScript" },
-    { group: { en: "Data", es: "Datos" }, items: "PostgreSQL, Supabase, Firestore, Drizzle" },
+    { group: { en: "Data", es: "Datos" }, items: "SQL, PostgreSQL, MySQL, Supabase, Firestore, Drizzle, Python" },
     { group: { en: "AI", es: "IA" }, items: "Claude API, OpenAI, Gemini, n8n, prompt design" },
     { group: { en: "Delivery", es: "Entrega" }, items: "Git, GitHub, Docker, Vercel, Scrum" },
   ] as { group: Text; items: string }[],

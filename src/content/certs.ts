@@ -6,9 +6,21 @@ export type Cert = {
   date: Text;
   image: { src: string; width: number; height: number };
   verify: string;
+  note?: Text;
 };
 
 export const certs: Cert[] = [
+  {
+    name: "Foundations: Data, Data, Everywhere",
+    issuer: "Google, Coursera",
+    date: { en: "Dec 2026", es: "dic. 2026" },
+    image: { src: "/media/certs/google-data.webp", width: 1400, height: 1082 },
+    verify: "https://coursera.org/verify/64AO1AJIUEZG",
+    note: {
+      en: "First course of the Google Data Analytics Professional Certificate, which I'm taking now.",
+      es: "Primer curso del Google Data Analytics Professional Certificate, que estoy haciendo ahora.",
+    },
+  },
   {
     name: "Salesforce Foundations and Developer Fundamentals",
     issuer: "Packt, Coursera",

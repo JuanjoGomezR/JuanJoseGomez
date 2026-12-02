@@ -50,6 +50,7 @@ export default async function CertificationsPage({
               <p>
                 {c.issuer}. {t.issued} {c.date[lang]}
               </p>
+              {c.note && <p className="cert-note">{c.note[lang]}</p>}
               <a href={c.verify} target="_blank" rel="noopener" className="cert-verify">
                 {t.verify}
               </a>
