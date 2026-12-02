@@ -10,7 +10,7 @@ export type Text = Record<Locale, string>;
 export const site = {
   name: "Juan José Gómez",
   email: "jgomezr5023@gmail.com",
-  github: "https://github.com/juanjosegomezreyes",
+  github: "https://github.com/JuanjoGomezR",
   linkedin: "https://www.linkedin.com/in/juan-jos%C3%A9-g%C3%B3mez-reyes/",
   url: "https://juanjosegomez.vercel.app",
   cv: {

@@ -221,7 +221,7 @@ export const projects: Project[] = [
     links: [
       {
         label: { en: "Code on GitHub", es: "Código en GitHub" },
-        href: "https://github.com/juanjosegomezreyes/connexFL",
+        href: "https://github.com/JuanjoGomezR/connexFL",
       },
     ],
     decisions: [
@@ -285,7 +285,7 @@ export const projects: Project[] = [
       },
       {
         label: { en: "Code on GitHub", es: "Código en GitHub" },
-        href: "https://github.com/juanjosegomezreyes/magik-documental",
+        href: "https://github.com/JuanjoGomezR/magik-documental",
       },
     ],
     decisions: [
@@ -414,7 +414,7 @@ export const projects: Project[] = [
     links: [
       {
         label: { en: "Code on GitHub", es: "Código en GitHub" },
-        href: "https://github.com/juanjosegomezreyes/FULLEGACY",
+        href: "https://github.com/JuanjoGomezR/FULLEGACY",
       },
     ],
     decisions: [
@@ -474,7 +474,7 @@ export const projects: Project[] = [
     links: [
       {
         label: { en: "Code on GitHub", es: "Código en GitHub" },
-        href: "https://github.com/juanjosegomezreyes/inventory-api",
+        href: "https://github.com/JuanjoGomezR/inventory-api",
       },
     ],
     decisions: [
