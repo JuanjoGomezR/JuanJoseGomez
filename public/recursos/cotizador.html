@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill Cotizador</title>
+<meta name="claude:search" content="Página de descarga de una skill para Claude llamada Cotizador, que arma cotizaciones y mensajes de precio para cualquiera que venda servicios o productos. Tiene pasos de instalación, un ejemplo con números y un botón para copiar el texto. Diseño limpio en tonos papel y oliva, hecha por el desarrollador @juanjogomezdev.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--papel:#F6F4EF;--medianoche:#0F1220;--arena:#E5DED0;--oliva:#5F6B4A;--oliva-claro:#8E9B72;--display:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;color-scheme:light}
+/* layout: una columna de 720px, bloque medianoche como único contraste fuerte */
+*{box-sizing:border-box}
+html{background:var(--papel)}
+body{margin:0;background:var(--papel);color:var(--medianoche);font-family:var(--display);font-size:17px;line-height:1.6;font-weight:400}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+a{color:var(--oliva)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--oliva);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:28px 0 0}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700}
+.mark{width:40px;height:40px;border-radius:50%;background:var(--medianoche);color:var(--papel);display:grid;place-items:center;font-weight:800;font-size:16px;letter-spacing:-.02em}
+.mark span{color:var(--oliva-claro)}
+.hero{padding:56px 0 40px}
+h1{font-size:clamp(38px,8vw,60px);line-height:1.04;letter-spacing:-.035em;font-weight:800;margin:0 0 18px;text-wrap:balance}
+.lead{font-size:20px;line-height:1.5;max-width:34em;margin:0 0 28px;color:#2b2f40}
+.btn{display:inline-block;background:var(--medianoche);color:var(--papel);font:700 17px var(--display);padding:15px 26px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--medianoche);box-shadow:inset 0 0 0 2px var(--medianoche)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.note{font-size:15px;color:#4a4f60;margin:14px 0 0}
+</style>
+<header class="wrap"><div class="brand"><div class="mark">jj<span>.</span></div><span>@juanjogomezdev</span></div></header>
+<main>
+<section class="wrap hero">
+<h1>Cotiza en un minuto, con tus precios y a tu manera</h1>
+<p class="lead">Una skill gratis para Claude. Le dices "Laura quiere 30 velas con caja de regalo" y te devuelve la cotización completa y el mensaje listo para WhatsApp. Sirve si vendes un servicio o productos.</p>
+<div class="row">
+<a class="btn" id="dl" href="/recursos/cotizador.zip" download>Descargar la skill</a>
+<button class="btn ghost" id="copy-top" type="button">Copiar el texto</button>
+</div>
+<p class="note" id="copy-msg" role="status"></p>
+</section>
+
+<style>
+.steps{background:var(--arena);padding:48px 0}
+h2{font-size:30px;letter-spacing:-.025em;font-weight:800;line-height:1.15;margin:0 0 22px;text-wrap:balance}
+ol.s{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:14px}
+ol.s li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start}
+ol.s li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--medianoche);color:var(--papel);display:grid;place-items:center;font-weight:800}
+ol.s b{display:block;font-weight:700}
+.code{background:var(--papel);border-radius:10px;padding:10px 14px;margin-top:8px;font-weight:500;font-size:16px}
+</style>
+<section class="steps"><div class="wrap">
+<h2>Instalarla en Claude toma tres minutos</h2>
+<ol class="s">
+<li><div><b>Descarga el archivo</b>Toca el botón de arriba. Se baja un zip llamado cotizador.</div></li>
+<li><div><b>Súbelo a Claude</b>En claude.ai entra a Customize, luego Skills, toca Add y elige el zip. Después activa el interruptor de la skill.</div></li>
+<li><div><b>Cuéntale de tu negocio, una sola vez</b>Escribe esto y responde las preguntas:<div class="code">Quiero configurar mi cotizador</div>Claude te devuelve tus datos ordenados para que los pegues en la skill y no los repitas.</div></li>
+<li><div><b>Cotiza</b>Describe el pedido como se lo contarías a alguien:<div class="code">Laura quiere 30 velas aromáticas con caja de regalo</div></div></li>
+</ol>
+</div></section>
+
+<style>
+.ex{padding:48px 0}
+.card{background:var(--medianoche);color:var(--papel);border-radius:16px;padding:26px;display:grid;gap:18px}
+.card h3{margin:0 0 6px;font-size:15px;font-weight:700;color:var(--oliva-claro)}
+.card p{margin:0}
+.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:16px}
+.tbl td{padding:7px 0;border-bottom:1px solid rgba(246,244,239,.16)}
+.tbl td:last-child{text-align:right;white-space:nowrap}
+.tbl tr.t td{font-weight:800;border-bottom:0;padding-top:12px}
+.wa{background:rgba(246,244,239,.1);border-radius:12px;padding:14px 16px;font-size:16px}
+.tblwrap{overflow-x:auto}
+</style>
+<section class="wrap ex">
+<h2>Así se ve el resultado</h2>
+<p style="margin:0 0 20px;max-width:34em">Ejemplo con una tienda de velas, IVA del 19% y anticipo del 50%. La skill hace las cuentas por línea y revisa la suma antes de mostrarla.</p>
+<div class="card">
+<div><h3>Cotización para Laura</h3>
+<div class="tblwrap"><table class="tbl">
+<tr><td>30 velas aromáticas x $28.000</td><td>$840.000</td></tr>
+<tr><td>30 cajas de regalo x $6.000</td><td>$180.000</td></tr>
+<tr><td>Subtotal</td><td>$1.020.000</td></tr>
+<tr><td>IVA 19%</td><td>$193.800</td></tr>
+<tr class="t"><td>Total</td><td>$1.213.800</td></tr>
+</table></div></div>
+<div><h3>Pago y vigencia</h3><p>Anticipo 50%: $606.900. Saldo contra entrega: $606.900. Vigente 15 días. Incluye velas y cajas, no incluye envío.</p></div>
+<div><h3>Mensaje para WhatsApp</h3><div class="wa">Hola Laura, te comparto la cotización: 30 velas con caja de regalo, total $1.213.800 con IVA. Para reservar pedimos el 50% ($606.900). Está vigente 15 días. Cualquier ajuste me dices y lo revisamos.</div></div>
+</div>
+</section>
+
+<style>
+.limits{padding:0 0 48px}
+.limits p{max-width:36em;margin:0 0 12px}
+details{border-top:2px solid var(--arena);padding:14px 0}
+summary{cursor:pointer;font-weight:700}
+details p{margin:10px 0 0;max-width:36em}
+</style>
+<section class="wrap limits">
+<h2>Lo que debes saber antes de usarla</h2>
+<details open><summary>En Claude funciona con el plan gratis</summary><p>Las skills están disponibles en Free, Pro y Max. Necesitas tener activada la opción de código y creación de archivos en Settings, Capabilities.</p></details>
+<details><summary>En ChatGPT no hay skills gratis</summary><p>Ahí las skills son de planes de pago. Aun así puedes pegar el texto completo al inicio de un chat y pedir tu cotización; hace casi lo mismo, solo que tienes que pegarlo cada vez.</p></details>
+<details><summary>Revisa siempre antes de enviar</summary><p>La skill calcula con tus precios y no inventa ninguno, pero la cotización la firmas tú. Mira las cifras y agrega tus datos de pago antes de mandarla.</p></details>
+</section>
+
+<style>
+.cta{background:var(--medianoche);color:var(--papel);padding:56px 0}
+.cta h2{color:var(--papel)}
+.cta p{max-width:34em;margin:0 0 22px;color:#d9d6cc}
+.cta .btn{background:var(--oliva-claro);color:var(--medianoche)}
+footer{padding:22px 0 36px;font-size:14px;color:#4a4f60}
+</style>
+<section class="cta"><div class="wrap">
+<h2>¿Quieres algo hecho a tu medida?</h2>
+<p>Soy Juan José, desarrollador en Palmira. Hice un sistema que genera las cotizaciones solo para MAGIK Producciones y un aula de capacitación para COODETRANS. Si tu negocio necesita algo parecido, escríbeme.</p>
+<a class="btn" href="https://www.instagram.com/juanjogomezdev/">Escríbeme en Instagram</a>
+</div></section>
+</main>
+<footer class="wrap">Skill creada por @juanjogomezdev. Úsala, cámbiala y compártela.</footer>
+<textarea id="skilltext" hidden readonly>---
+name: cotizador
+description: Arma cotizaciones, propuestas y respuestas de precio listas para enviar a un cliente, usando los datos, precios y tono del negocio de quien la usa. Úsala cuando el usuario pida cotizar, armar un presupuesto o una propuesta, o responder cuánto cuesta un servicio o producto.
+---
+
+# Cotizador
+
+Esta skill convierte una frase como &quot;Laura quiere 30 velas con caja de regalo&quot; en una cotización completa, con el formato, los precios y el tono del negocio. Fue creada por @juanjogomezdev.
+
+## Datos del negocio
+
+Rellena esto una sola vez. Mientras algún campo siga entre corchetes, Claude no cotiza todavía: te hace las preguntas para completarlo (paso 1).
+
+- Negocio: [nombre del negocio]
+- Quién firma: [tu nombre y cargo]
+- Qué vendes: [servicios, productos o ambos, en una línea]
+- País y moneda: [por ejemplo Colombia, pesos COP]
+- Impuestos: [por ejemplo &quot;IVA 19% sobre el subtotal&quot; o &quot;no cobro IVA&quot;]
+- Lista de precios:
+  - [concepto 1]: [precio]
+  - [concepto 2]: [precio]
+  - [concepto 3]: [precio]
+- Forma de pago: [por ejemplo &quot;50% de anticipo y 50% contra entrega&quot;]
+- Vigencia de la cotización: [días, por ejemplo 15]
+- Tiempo de entrega: [por ejemplo &quot;5 días hábiles después del anticipo&quot;]
+- Condiciones: [lo que incluye, lo que no, cambios, garantías]
+- Tono: [por ejemplo &quot;cercano y directo, de tú&quot; o &quot;formal, de usted&quot;]
+
+No escribas números de cuenta ni datos bancarios en este archivo. Claude te recuerda al final que los agregues tú al enviar.
+
+## Cómo trabajar
+
+### 1. Completar los datos (solo si faltan)
+
+- Si hay campos entre corchetes, entrevista al usuario con máximo 4 preguntas por mensaje, empezando por qué vende y la lista de precios.
+- Cuando tengas todo, devuelve el bloque &quot;Datos del negocio&quot; completo y dile que lo pegue en esta skill para no repetirlo. Si no puede editar la skill, le sirve pegarlo al inicio de cada chat.
+- Nunca inventes precios. Si el usuario no sabe cuánto cobrar por algo, ayúdale a razonarlo (tiempo, costo, qué cobra el mercado) y márcalo como sugerencia suya, no como dato.
+
+### 2. Pedir solo lo que falta para cotizar
+
+Necesitas tres cosas: nombre del cliente, qué necesita y cantidad. Si el usuario ya las dio, no preguntes de nuevo. Si el pedido es vago (&quot;quiere una página para su negocio&quot;), haz una sola ronda de preguntas sobre alcance antes de poner números.
+
+### 3. Calcular con cuidado
+
+- Una línea por concepto: cantidad, precio unitario, subtotal de la línea.
+- Luego: subtotal, descuento si lo hay, impuesto, total, anticipo y saldo.
+- Revisa la suma dos veces antes de mostrarla. Si hay herramienta de código disponible, haz las cuentas ahí.
+- Usa el formato numérico del país (en Colombia: $1.250.000).
+- Calcula la fecha de vigencia con la fecha de hoy.
+
+### 4. Entregar tres piezas
+
+1. **Cotización**: encabezado con negocio y cliente, tabla de conceptos, totales, forma de pago, vigencia, tiempo de entrega y una línea de alcance (&quot;Incluye: ... No incluye: ...&quot;) para evitar malentendidos después.
+2. **Mensaje corto para WhatsApp**: 4 a 6 líneas con el total, el anticipo y la vigencia, listo para pegar.
+3. **Una pregunta de cierre** para el usuario: si quiere que la deje como documento, o si el cliente suele pedir rebaja.
+
+Si el pedido es ambiguo y el cliente podría querer más o menos, ofrece tres opciones (básica, recomendada, completa) en lugar de un solo precio.
+
+### 5. Cuando el cliente dice &quot;está caro&quot;
+
+No bajes el precio como primera respuesta. Propón dos salidas: quitar o aplazar una parte del alcance para llegar a su presupuesto, o dividir el pago. Redacta la respuesta en el tono del negocio.
+
+## Reglas de estilo
+
+- Sin emojis, sin frases infladas, sin promesas de resultados.
+- Frases cortas, tono según el bloque de datos.
+- Si el usuario pide un documento, genera el archivo (PDF o Word) si la herramienta está disponible; si no, entrega el texto bien ordenado para copiar.
+
+## Ejemplo
+
+Datos: tienda de velas en Cali, IVA 19%, 50% de anticipo, vigencia 15 días.
+
+Pedido del usuario: &quot;Laura quiere 30 velas aromáticas con caja de regalo.&quot;
+
+Resultado esperado:
+
+Cotización para Laura
+- 30 velas aromáticas x $28.000 = $840.000
+- 30 cajas de regalo x $6.000 = $180.000
+- Subtotal: $1.020.000
+- IVA 19%: $193.800
+- Total: $1.213.800
+- Anticipo 50%: $606.900 / Saldo contra entrega: $606.900
+- Vigencia: 15 días desde hoy
+- Incluye: velas y cajas. No incluye: envío.
+
+WhatsApp: &quot;Hola Laura, te comparto la cotización: 30 velas con caja de regalo, total $1.213.800 con IVA. Para reservar pedimos el 50% ($606.900). Está vigente 15 días. Cualquier ajuste me dices y lo revisamos.&quot;
+</textarea>
+<script>
+(function(){
+var msg=document.getElementById('copy-msg');
+var dl=document.getElementById('dl');
+try{fetch('/recursos/cotizador.zip',{method:'HEAD'}).then(function(r){if(!r.ok){dl.hidden=true;}}).catch(function(){dl.hidden=true;});}catch(e){dl.hidden=true;}
+var ta=document.getElementById('skilltext');
+document.getElementById('copy-top').addEventListener('click',function(){
+var txt=ta.value;
+function ok(){msg.textContent='Texto copiado. Pégalo al inicio de un chat o en un archivo SKILL.md.';}
+function fail(){msg.textContent='No se pudo copiar solo. Descarga el zip con el otro botón.';}
+try{navigator.clipboard.writeText(txt).then(ok,function(){
+try{ta.hidden=false;ta.select();document.execCommand('copy');ta.hidden=true;ok();}catch(e){fail();}
+});}catch(e){fail();}
+});
+})();
+</script>
+</body>
+</html>
