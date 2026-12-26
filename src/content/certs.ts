@@ -11,14 +11,43 @@ export type Cert = {
 
 export const certs: Cert[] = [
   {
+    name: "Prepare Data for Exploration",
+    issuer: "Google, Coursera",
+    date: { en: "Dec 2026", es: "dic. 2026" },
+    image: { src: "/media/certs/google-prepare-data.webp", width: 834, height: 641 },
+    verify: "https://coursera.org/verify/MEZ52MLSPY7J",
+    note: {
+      en: "Third course of the Google Data Analytics Professional Certificate, which I'm taking now.",
+      es: "Tercer curso del Google Data Analytics Professional Certificate, que estoy haciendo ahora.",
+    },
+  },
+  {
+    name: "Ask Questions to Make Data-Driven Decisions",
+    issuer: "Google, Coursera",
+    date: { en: "Dec 2026", es: "dic. 2026" },
+    image: { src: "/media/certs/google-ask-questions.webp", width: 834, height: 641 },
+    verify: "https://coursera.org/verify/ADN2MMI61TC8",
+    note: {
+      en: "Second course of the Google Data Analytics Professional Certificate.",
+      es: "Segundo curso del Google Data Analytics Professional Certificate.",
+    },
+  },
+  {
+    name: "Power BI for Beginners: Interactive Dashboard Fundamentals",
+    issuer: "Coursera",
+    date: { en: "Dec 2026", es: "dic. 2026" },
+    image: { src: "/media/certs/powerbi-beginners.webp", width: 834, height: 641 },
+    verify: "https://coursera.org/verify/0SGY6KG6LWB2",
+  },
+  {
     name: "Foundations: Data, Data, Everywhere",
     issuer: "Google, Coursera",
     date: { en: "Dec 2026", es: "dic. 2026" },
     image: { src: "/media/certs/google-data.webp", width: 1400, height: 1082 },
     verify: "https://coursera.org/verify/64AO1AJIUEZG",
     note: {
-      en: "First course of the Google Data Analytics Professional Certificate, which I'm taking now.",
-      es: "Primer curso del Google Data Analytics Professional Certificate, que estoy haciendo ahora.",
+      en: "First course of the Google Data Analytics Professional Certificate.",
+      es: "Primer curso del Google Data Analytics Professional Certificate.",
     },
   },
   {

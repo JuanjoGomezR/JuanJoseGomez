@@ -71,6 +71,9 @@ export const about = {
   },
   certTitle: { en: "Certifications", es: "Certificaciones" } as Text,
   certs: [
+    { name: "Prepare Data for Exploration (Google Data Analytics, in progress)", by: "Google", year: "2026" },
+    { name: "Ask Questions to Make Data-Driven Decisions (Google Data Analytics, in progress)", by: "Google", year: "2026" },
+    { name: "Power BI for Beginners: Interactive Dashboard Fundamentals", by: "Coursera", year: "2026" },
     { name: "Foundations: Data, Data, Everywhere (Google Data Analytics, in progress)", by: "Google", year: "2026" },
     { name: "Salesforce Foundations and Developer Fundamentals", by: "Packt", year: "2026" },
     { name: "Programming for Everybody (Getting Started with Python)", by: "University of Michigan", year: "2026" },
@@ -80,7 +83,7 @@ export const about = {
   skillsTitle: { en: "Tools I use", es: "Herramientas que uso" } as Text,
   skills: [
     { group: { en: "Backend", es: "Backend" }, items: "Node.js, Express, Hono, REST APIs, JWT, Zod, TypeScript" },
-    { group: { en: "Data", es: "Datos" }, items: "SQL, PostgreSQL, MySQL, Supabase, Firestore, Drizzle, Python" },
+    { group: { en: "Data", es: "Datos" }, items: "SQL, PostgreSQL, MySQL, Supabase, Firestore, Drizzle, Python, Power BI, Excel" },
     { group: { en: "AI", es: "IA" }, items: "Claude API, OpenAI, Gemini, n8n, prompt design" },
     { group: { en: "Delivery", es: "Entrega" }, items: "Git, GitHub, Docker, Vercel, Scrum" },
   ] as { group: Text; items: string }[],
